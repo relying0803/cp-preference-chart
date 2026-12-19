@@ -1576,15 +1576,15 @@ function renderEdges() {
     marker.setAttribute("id", "arrow" + i);
     marker.setAttribute("markerWidth", "18");
     marker.setAttribute("markerHeight", "16");
-    marker.setAttribute("refX", "12.5");
-    marker.setAttribute("refY", "6");
+    marker.setAttribute("refX", "14");
+    marker.setAttribute("refY", "8");
     marker.setAttribute("markerWidth", "16");
     marker.setAttribute("markerHeight", "16");
     marker.setAttribute("orient", "auto");
     marker.setAttribute("markerUnits", "userSpaceOnUse");
 
     const arrow = document.createElementNS("http://www.w3.org/2000/svg", "path");
-    arrow.setAttribute("d", "M0,0 L0,12 L16,6 Z");
+    arrow.setAttribute("d", "M2,2 L2,14 L14,8 Z");
     arrow.setAttribute("fill", category.color);
 
     marker.appendChild(arrow);
@@ -1648,7 +1648,7 @@ function renderEdges() {
     const arrowGap = 8;
 
     // 양방향 관계일 때 각 선이 이동할 거리
-    const spacing = 12;
+    const spacing = 9;
 
     // 정방향과 역방향의 오프셋
     const isForward = rel.from === first.id;
