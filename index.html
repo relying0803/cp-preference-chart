@@ -1576,7 +1576,7 @@ function renderEdges() {
     marker.setAttribute("id", "arrow" + i);
     marker.setAttribute("markerWidth", "18");
     marker.setAttribute("markerHeight", "16");
-    marker.setAttribute("refX", "14");
+    marker.setAttribute("refX", "11.8");
     marker.setAttribute("refY", "8");
     marker.setAttribute("markerWidth", "16");
     marker.setAttribute("markerHeight", "16");
@@ -1676,18 +1676,19 @@ function renderEdges() {
       "line"
     );
 
-    // 실제 관계 방향에 따라 선의 진행 방향 결정
-    if (rel.type === "undirected" || isForward) {
-      line.setAttribute("x1", startX);
-      line.setAttribute("y1", startY);
-      line.setAttribute("x2", endX);
-      line.setAttribute("y2", endY);
-    } else {
-      line.setAttribute("x1", endX);
-      line.setAttribute("y1", endY);
-      line.setAttribute("x2", startX);
-      line.setAttribute("y2", startY);
-    }
+   // 실제 관계 방향에 따라 선의 진행 방향 결정
+
+   if (rel.type === "undirected" || isForward) {
+     line.setAttribute("x1", startX);
+     line.setAttribute("y1", startY);
+     line.setAttribute("x2", endX);
+     line.setAttribute("y2", endY);
+   } else {
+     line.setAttribute("x1", endX);
+     line.setAttribute("y1", endY);
+     line.setAttribute("x2", startX);
+     line.setAttribute("y2", startY);
+   }
 
     line.setAttribute("stroke", categories[categoryIndex].color);
     line.setAttribute("stroke-width", "3");
