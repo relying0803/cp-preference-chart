@@ -1975,22 +1975,35 @@ function loadProject() {
 
   try {
     const data = JSON.parse(saved);
-    characters = characters.map(character => {
-      const savedCharacter = (data.characters || []).find(c => c.id === character.id);
-      
-      return {
-        ...character,
-        ...(savedCharacter || {}),
-        name: character.name,
-        image: character.image || savedCharacter?.image || ""
-      };
-    });
-    // 사용자 추가 캐릭터 복원
-    const customCharacters = (data.characters || []).filter(character =>
-      character.custom
-   );
+    // 기본 캐릭터와 사용자 추가 캐릭터 분리
+    const baseCharacters = characters.filter(character => !character.custom);
 
-characters.push(...customCharacters);
+    const baseCharacterIds = new Set(
+      baseCharacters.map(character => character.id)
+    );
+
+    // 사용자 추가 캐릭터만 복원 (기본 캐릭터 중복 방지)
+    const customCharacters = (data.characters || []).filter(character =>
+      character.custom && !baseCharacterIds.has(character.id)
+    );
+
+    // 중복 ID 방지
+    const uniqueCustomCharacters = [
+      ...new Map(customCharacters.map(character => [character.id, character])).values()
+    ];
+
+    // 이미지 조정값 기본값 보정
+    const restoredCustomCharacters = uniqueCustomCharacters.map(character => ({
+      ...character,
+      imageScale: character.imageScale ?? 1,
+      imageOffsetX: character.imageOffsetX ?? 0,
+      imageOffsetY: character.imageOffsetY ?? 0
+    }));
+
+    characters = [
+      ...baseCharacters,
+      ...restoredCustomCharacters
+    ];
     nodes = data.nodes || [];
     relationships = data.relationships || [];
     nextId = data.nextId || 100;
