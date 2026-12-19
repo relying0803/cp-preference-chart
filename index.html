@@ -668,6 +668,43 @@ input[type="text"] {
   -webkit-text-fill-color: #222 !important;
 }
 
+/* 이스터에그 컷신 오버레이 */
+.cutscene-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(0, 0, 0, 0.92);
+
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.cutscene-overlay video {
+  pointer-events: none;
+  width: 96%;
+  height: 96%;
+  max-width: 96vw;
+  max-height: 96vh;
+  object-fit: contain;
+}
+
+#skipCutscene {
+  position: absolute;
+  z-index: 10000;
+  top: 25px;
+  right: 30px;
+
+  padding: 10px 18px;
+  border: 1px solid rgba(255,255,255,0.5);
+  border-radius: 6px;
+
+  background: rgba(0,0,0,0.5);
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+}
+
 
 
 </style>
@@ -986,7 +1023,9 @@ let characters = [
   { name: "아하", image: "images/realaha.png", regions: ["은하"], factions: ["에이언즈"] },
   { name: "란", image: "images/lan.png", regions: ["은하"], factions: ["에이언즈"] },
   { name: "약사", image: "images/yaoshi.png", regions: ["은하"], factions: ["에이언즈"] },
-  { name: "에나", image: "images/ena.png", regions: ["은하"], factions: ["에이언즈"] }
+  { name: "에나", image: "images/ena.png", regions: ["은하"], factions: ["에이언즈"] },
+  { name: "우별", image: "images/dnquf.png", regions: ["선주 연맹"], factions: ["NPC"] },
+  { name: "월연", image: "images/dnjfdus.png", regions: ["선주 연맹"], factions: ["NPC"] },
   
 
 ].map((character, i) => ({
@@ -1827,6 +1866,8 @@ function renderRelationshipPanel() {
      type: "undirected"
    });
 
+   checkEasterEgg(charA, charB, select.value);
+
       render();
     };
 
@@ -1919,6 +1960,8 @@ function createDirectionCard(panel, from, to, charFrom, charTo) {
             category: select.value,
             type: "directed"  
           });
+
+          checkEasterEgg(charFrom, charTo, select.value);
 
           render();
         };
@@ -2280,6 +2323,83 @@ if (window.innerWidth <= 768) {
 
 
 
+
+
+function playCutscene(videoFile) {
+  const overlay = document.getElementById("cutsceneOverlay");
+  const video = document.getElementById("cutsceneVideo");
+
+  video.src = `videos/${videoFile}`;
+  overlay.style.display = "flex";
+  video.currentTime = 0;
+
+  video.play();
+}
+
+function checkEasterEgg(charA, charB, category) {
+  const validCategories = [
+    "최애 CP",
+    "차애 CP",
+    "선호 CP",
+    "NCP"
+  ];
+
+  if (!validCategories.includes(category)) return;
+
+  const nameA = charA.name;
+  const nameB = charB.name;
+
+  const pairs = [
+    {
+      characters: ["경류", "백주"],
+      video: "easter_egg_01.mp4"
+    },
+    {
+      characters: ["미착", "아우"],
+      video: "easter_egg_02.mp4"
+    },
+    {
+      characters: ["더 헤르타", "리고스"],
+      video: "easter_egg_03.mp4"
+    },
+    { characters: ["폼폼", "웰트"],
+      video: "easter_egg_04.mp4"
+    }
+  ];
+
+  const egg = pairs.find(pair =>
+    pair.characters.includes(nameA) &&
+    pair.characters.includes(nameB)
+  );
+
+  if (egg) {
+    playCutscene(egg.video);
+  }
+}
+
+function closeCutscene() {
+  const overlay = document.getElementById("cutsceneOverlay");
+  const video = document.getElementById("cutsceneVideo");
+
+  video.pause();
+  video.currentTime = 0;
+  overlay.style.display = "none";
+}
+
+// 컷신 이벤트 연결
+window.addEventListener("load", () => {
+  const video = document.getElementById("cutsceneVideo");
+  const skipButton = document.getElementById("skipCutscene");
+
+  video.addEventListener("ended", closeCutscene);
+
+  skipButton.addEventListener("click", () => {
+    console.log("건너뛰기 버튼 클릭됨");
+    closeCutscene();
+  });
+});
+
+
 // 추가할 캐릭들 리스트
 
 
@@ -2290,7 +2410,17 @@ if (window.innerWidth <= 768) {
 
 // 고쳐야 할 점들
 
+
 </script>
+
+<!-- 이스터에그 컷신 오버레이 -->
+<div id="cutsceneOverlay" class="cutscene-overlay">
+  <video id="cutsceneVideo" src="videos/easter_egg_01.mp4" playsinline>
+  </video>
+
+  <button id="skipCutscene">건너뛰기 ✕</button>
+
+</div>
 </body>
 </html>
 
