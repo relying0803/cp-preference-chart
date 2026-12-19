@@ -1359,7 +1359,7 @@ function addCharacter() {
 
   function createCharacter(image) {
     characters.push({
-      id: "c" + nextId++,
+      id: "custom_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8),
       name,
       image,
       custom: true,
@@ -2060,7 +2060,7 @@ function loadProject() {
     ];
     nodes = data.nodes || [];
     relationships = data.relationships || [];
-    nextId = data.nextId || 100;
+    nextId = Math.max(data.nextId || 100, 100);
 
     canvasOffsetX = data.canvasOffsetX || 0;
     canvasOffsetY = data.canvasOffsetY || 0;
