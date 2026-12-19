@@ -675,9 +675,18 @@ input[type="text"] {
   z-index: 9999;
   background: rgba(0, 0, 0, 0.92);
 
-  display: none;
+  display: flex;
   align-items: center;
   justify-content: center;
+
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 1s ease, visibility 1s ease;
+}
+
+.cutscene-overlay.active {
+  opacity: 1;
+  visibility: visible;
 }
 
 .cutscene-overlay video {
@@ -1012,9 +1021,9 @@ let characters = [
   { name: "베르타 3세", image: "images/berta3.png", regions: ["무명계"], factions: [] },
   { name: "히메코·노바", image: "images/hinova.png", regions: ["은하"], factions: ["은하열차"] },
   { name: "로빈·서머레토", image: "images/surobin.png", regions: ["아스트로폴리스"], factions: ["가족"] },
-  { name: "천야·블레이드", image: "images/blademor.png", regions: ["이상낙원"], factions: ["스텔라론 헌터"] },
+  { name: "천야·블레이드", image: "images/blademor.png", regions: ["이상 낙원"], factions: ["스텔라론 헌터"] },
   { name: "어벤츄린·웨이브", image: "images/waventurine.png", regions: ["아스트로폴리스"], factions: ["스타피스 컴퍼니"] },
-  { name: "은랑 LV.999", image: "images/silverwolf999.png", regions: ["이상낙원"], factions: ["스텔라론 헌터"] },
+  { name: "은랑 LV.999", image: "images/silverwolf999.png", regions: ["이상 낙원"], factions: ["스텔라론 헌터"] },
   { name: "정운", image: "images/tingyun.png", regions: ["무명계"], factions: [] },
   { name: "헤르타", image: "images/herta.png", regions: ["우주정거장 헤르타"], factions: ["지니어스 클럽"] },
   { name: "반디·끝빛", image: "images/firefly2.png", regions: ["무명계"], factions: ["스텔라론 헌터"] },
@@ -1026,6 +1035,8 @@ let characters = [
   { name: "에나", image: "images/ena.png", regions: ["은하"], factions: ["에이언즈"] },
   { name: "우별", image: "images/dnquf.png", regions: ["선주 연맹"], factions: ["NPC"] },
   { name: "월연", image: "images/dnjfdus.png", regions: ["선주 연맹"], factions: ["NPC"] },
+  { name: "카카바샤", image: "kakavasha.png", regions: ["페나코니"], factions: ["NPC"] },
+  { name: "모토코", image: "motoko.png", regions: ["이상 낙원"], factions: ["NPC"] },
   
 
 ].map((character, i) => ({
@@ -2330,8 +2341,9 @@ function playCutscene(videoFile) {
   const video = document.getElementById("cutsceneVideo");
 
   video.src = `videos/${videoFile}`;
-  overlay.style.display = "flex";
   video.currentTime = 0;
+
+  overlay.classList.add("active");
 
   video.play();
 }
@@ -2364,6 +2376,9 @@ function checkEasterEgg(charA, charB, category) {
     },
     { characters: ["폼폼", "웰트"],
       video: "easter_egg_04.mp4"
+    },
+    { characters: ["카카바샤", "어벤츄린"],
+      video: "easter_egg_05.mp4"
     }
   ];
 
@@ -2381,9 +2396,12 @@ function closeCutscene() {
   const overlay = document.getElementById("cutsceneOverlay");
   const video = document.getElementById("cutsceneVideo");
 
-  video.pause();
-  video.currentTime = 0;
-  overlay.style.display = "none";
+  overlay.classList.remove("active");
+
+  setTimeout(() => {
+    video.pause();
+    video.currentTime = 0;
+  }, 1000);
 }
 
 // 컷신 이벤트 연결
